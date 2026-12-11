@@ -66,6 +66,7 @@
 | 台糖公司可供釋出土地（花蓮縣） | 台糖花蓮縣土地 GeoPackage | `public/taisugar_hualien.geojson` |
 | 花蓮縣公有土地（含屬性資料） | 花蓮縣國有土地 GeoPackage | `public/hualien_national_land.geojson` |
 | 花蓮縣光復鄉地籍圖（107 年） | 花蓮縣光復地政事務所 | `public/cadastral_tiles/`（z13–18 自切圖磚） |
+| 花蓮縣鳳林鎮地籍圖 | 花蓮縣鳳林鎮地籍圖（含地號） | `public/fenglin_cadastral_tiles/`（z13–20 圖磚） |
 | 都市計畫土地使用分區圖 | 花蓮縣政府 ArcGIS `UP_ZONE_3857` | |
 
 ## 技術架構

@@ -159,6 +159,7 @@ const OVERLAYS: (LayerOption & { on: boolean })[] = [
   { id: "taisugar", name: "台糖公司可供釋出土地 (花蓮縣)", on: false, legend: { color: "#059669", fill: "rgba(16, 185, 129, 0.5)" } },
   { id: "nationalLand", name: "花蓮縣公有土地(含屬性資料)", on: false, legend: { color: "#1d4ed8", fill: "rgba(59, 130, 246, 0.4)" } },
   { id: "cadastral", name: "花蓮縣光復鄉地籍圖(107年資料)", on: false },
+  { id: "fenglinCadastral", name: "花蓮縣鳳林鎮地籍圖", on: false },
   { id: "landOpendata", name: "公有土地圖層 (國土測繪服務雲)", on: false },
   { id: "upZone", name: "都市計畫土地使用分區圖", on: false },
 ];
@@ -328,6 +329,7 @@ function MapView({
   // 透明度 0% = 完全不透明
   const opacityOf = (id: string) => 1 - overlayState[id].transparency / 100;
   const cadastralEnabled = isOn("cadastral");
+  const fenglinCadastralEnabled = isOn("fenglinCadastral");
   const nationalLandEnabled = isOn("nationalLand");
 
   const guangfuStyle = usePathStyle(GUANGFU_STYLE, opacityOf("guangfu"));
@@ -787,7 +789,7 @@ function MapView({
         )}
 
         {/* 縮放警告提示橫幅 */}
-        {cadastralEnabled && zoomLevel < 13 && (
+        {(cadastralEnabled || fenglinCadastralEnabled) && zoomLevel < 13 && (
           <div
             style={{
               position: "absolute",
@@ -953,6 +955,21 @@ function MapView({
               maxNativeZoom={18} // 設為 18 作防禦性容錯，大於 18 時自動放大 18 級切片。若確認 19、20 資料夾已放入此專案路徑，可改為 20 以加載實體高清切片。
               minZoom={13}
               opacity={0.85 * opacityOf("cadastral")}
+              zIndex={14}
+            />
+          )}
+          {isOn("fenglinCadastral") && zoomLevel >= 13 && (
+            <TileLayer
+              attribution="&copy; 花蓮縣鳳林鎮地籍圖"
+              url={`${import.meta.env.BASE_URL}fenglin_cadastral_tiles/{z}/{x}/{y}.png`}
+              bounds={[
+                [23.676286, 121.39309],
+                [23.721239, 121.486815],
+              ]}
+              maxZoom={22}
+              maxNativeZoom={20}
+              minZoom={13}
+              opacity={0.85 * opacityOf("fenglinCadastral")}
               zIndex={14}
             />
           )}
